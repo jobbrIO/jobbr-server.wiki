@@ -3,7 +3,7 @@ The core team consist of
 * Michael Schnyder
 * Oliver Zürcher
 
-#Source Code
+## Source Code
 This is the main repository for the Jobbr project and contains the core functionality of a JobServer itself. These are
 
 * A Scheduler
@@ -20,6 +20,7 @@ Please see all the other repositories for additional features like
 These projects follow their own release cycle and might also publish packages on NuGet. Hereby a short overview of current related projects
 
 ##Related Projects
+
 ###[MSSQL Storage Provider](../../jobbr-storage-mssql) (jobbr-storage-mssql)
 Allows to store the defined Jobs and their state on a MSSQL-based database. Please see the project for details.
 
