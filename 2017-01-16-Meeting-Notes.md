@@ -1,8 +1,12 @@
-#Participants
+# MN 2017-01-16 "Architecture / Packages"
+
+**Topic**: How should we split the different assemblies and packages. Is it required to release features independent from others etc
+
+### Participants
 * Oliver Zuercher (@olibanjoli)
 * Michael Schnyder (@MichaelSchnyder)
 
-#Topic: Architecture / Packages
+----------
 
 The whole project is split across different packages which work as glue code between server & features and packages that contain the actual feature.
 
@@ -27,8 +31,8 @@ We would like to isolate functional changes to the related packages and reposito
 ### Case 2: Change Propagation
 .NET Framework always refers to a exact defined version of a compiled assembly. We would like to isolate the changes related only to any component as low as possible. Given that, a change to the Storage Functionality in MSSQL should not cause a new version of the Raven Storage adapter or Web API.
 
-#Approaches
-##Same Repository
+# Approaches
+## Same Repository
 If the WebApi would reside in the the same repository as the server lives, they would be coupled also by their version. 
 
 **The Good**
@@ -48,8 +52,16 @@ Both WebAPI and Server reside in separate repositories, where as the WebAPI refe
 **The Bad**
 - If the Specification to the storage layer updates, this causes a change to the server and a new assembly version. That will raise the need to a new WebAPI Version even if the WebAPI did not change. Assembly redirects would do the trick for the WebAPI for this case, if the WebAPI does not use the Interface to the storage layer. But that needs to be done in every project which contains Server + Storage Layer + WebAPI combinations
 
-##Interface Packages
+## Interface Packages
 Extension Points must be specified with interfaces and reside on separate repositories. Each repository has its own version which follows its own internal release cycle. Every change to this interface repositories is breaking if the MSIL code changes. A server, which offers extension possibility does this by explicitly referencing and thus implementing a specific version of the given extension-set. (i.e. The server references the StorageAdapterExtension-2.0.0 which contains the specification implemented by a specific storage provider).
+
+**The Good**
+- Changes to the specifications of extension of type A do not propagate to other extensions (type B) even if the server implementing/providing interfaces from A needs a new version. The Host (Jobbr Server) and dependent packages are loosely coupled by an in-between package.
+
+**The Bad**
+- Added complexity, see below
+
+![Package Organisation](assets/mn-2017-01-16-package-organisation.png)
 
 # Scenarios
 1. Release a new Storage Provider which supports MSSQL2016
