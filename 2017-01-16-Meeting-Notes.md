@@ -1,3 +1,9 @@
+#Participants
+* Oliver Zuercher (@olibanjoli)
+* Michael Schnyder (@MichaelSchnyder)
+
+#Topic: Architecture / Packages
+
 The whole project is split across different packages which work as glue code between server & features and packages that contain the actual feature.
 
 This is cause by the following drivers that should support the scenarios below
