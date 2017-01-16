@@ -11,6 +11,7 @@
 * If Glue: Is there also a model-repository that covers the essential datatypes or is it backed in each of the abstractions and mapped from the core model owned by the JobbrServer?
 * If Glue: Releaseplan and management of the glue-libraries 
 * If !Glue: One Repo and Version fits it all?
+
 ----------
 
 The whole project is split across different packages which work as glue code between server & features and packages that contain the actual feature.
