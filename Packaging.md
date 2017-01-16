@@ -15,7 +15,9 @@ All configurable components should follow the SemVer2.0 principle. As an example
 ## Reduce Server Version Dependency
 Internal changes to the server shall be isolated and should not have any impact to storage providers / additional components.
 
-## Isolation: 
+## Isolation
+Aka. avoid interfaces changes through all packages even if the interface is not relevant for dependent packages.
+
 ### Case 1: Optional Features (like Web UI / Rest API) should not trigger new server version
 We would like to isolate functional changes to the related packages. Not everyone want's to install the WebAPI to the server, and therefore not everyone understands a new version of the server without any changes improvements / breaking changes.
 
