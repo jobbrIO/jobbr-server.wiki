@@ -30,6 +30,7 @@ We would like to isolate functional changes to the related packages and reposito
 #Approaches
 ##Same Repository
 If the WebApi would reside in the the same repository as the server lives, they would be coupled also by their version. 
+
 **The Good**
 - It's very easy to update all packages to the same all-compatible version
 - Bugfixes could be done on release branches
@@ -47,8 +48,9 @@ Both WebAPI and Server reside in separate repositories, where as the WebAPI refe
 **The Bad**
 - If the Specification to the storage layer updates, this causes a change to the server and a new assembly version. That will raise the need to a new WebAPI Version even if the WebAPI did not change. Assembly redirects would do the trick for the WebAPI for this case, if the WebAPI does not use the Interface to the storage layer. But that needs to be done in every project which contains Server + Storage Layer + WebAPI combinations
 
-##
+##Interface Packages
+Extension Points must be specified with interfaces and reside on separate repositories. Each repository has its own version which follows its own internal release cycle. Every change to this interface repositories is breaking if the MSIL code changes. A server, which offers extension possibility does this by explicitly referencing and thus implementing a specific version of the given extension-set. (i.e. The server references the StorageAdapterExtension-2.0.0 which contains the specification implemented by a specific storage provider).
 
 # Scenarios
 1. Release a new Storage Provider which supports MSSQL2016
-This is a non-breaking change for the user of the coresponding MSSQL Adapter. The server functionality shall be the same
+This is a non-breaking change for the user of the coresponding MSSQL Adapter. The server functionality shall be the same.
