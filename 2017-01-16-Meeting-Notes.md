@@ -12,6 +12,8 @@
 * If Glue: Releaseplan and management of the glue-libraries 
 * If !Glue: One Repo and Version fits it all?
 
+### Decision
+Based on the current information and advantages and drawbacks the decision was made to introduce abstraction packages that contain the interface specifications for each extension possibility. The Isolation overweighted the disadwantage of having additional NuGet-Packges for the sole abstraction purpose.
 ----------
 
 The whole project is split across different packages which work as glue code between server & features and packages that contain the actual feature.
@@ -72,3 +74,6 @@ Extension Points must be specified with interfaces and reside on separate reposi
 # Scenarios
 1. Release a new Storage Provider which supports MSSQL2016
 This is a non-breaking change for the user of the coresponding MSSQL Adapter. The server functionality shall be the same.
+
+# Additional Resources
+http://stackoverflow.com/questions/1456785/a-definitive-guide-to-api-breaking-changes-in-net
