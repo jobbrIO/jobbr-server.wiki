@@ -10,6 +10,6 @@ Development
  * [Knowledgebase](dev/knowledgebase.md)
 
 Management
- * [Project](mgmt/project.md)
+ * [Project](mgmt/project)
  * [Workmode](mgmt/workmode.md)
  * [Meetings](mgmt/meetings/meetings.md)
