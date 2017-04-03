@@ -1,12 +1,15 @@
 Home
 
 Documentation
+* [Jobbr Concept](doc/Jobbr-Concept.md)
 
 Development
- * Guidelines
- * Contribution
+ * [Contribution](dev/contribution.md)
+ * [Setup](dev/setup.md)
+ * [Guidelines](dev/guidelines.md)
+ * [Knowledgebase](dev/knowledgebase.md)
 
 Management
- * Project
- * Workmode
- * Meetings
+ * [Project](mgmt/project.md)
+ * [Workmode](mgmt/workmode.md)
+ * [Meetings](mgmt/meetings/meetings.md)

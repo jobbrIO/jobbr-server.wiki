@@ -1,3 +1,4 @@
+## Add File to Git History
 Lets assume we would like to add a file after the first commit of the repo, which already has a comple of commits
 
     git log
