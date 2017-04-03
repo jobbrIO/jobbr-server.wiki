@@ -1,3 +1,4 @@
-Welcome to the jobbr-server wiki!
+# Welcome to the Wiki
 
-Please see our documentation on XYZ.readthedocs.io and also the [additional repositories](https://github.com/jobbrIO/jobbr-server/wiki/Organisation#related-projects).
+## We have moved! 
+Please follow us to [jobbr.readthedocs.io](https://jobbr.readthedocs.io) or visit one of our other repositories available on our [GitHub Organisation](https://github.com/JobbrIO).
